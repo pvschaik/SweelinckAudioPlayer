@@ -166,9 +166,13 @@ function updateVolumeDisplay() {
 		Math.round(document.getElementById("mediaPlayer").volume * 100) + "%";
 }
 
+// Size of one step of the - and + buttons (0.05 = 5 percentage points)
+const VOLUME_STEP = 0.05;
+
 function changeVolume(pChange) {
 	const mediaPlayer = document.getElementById('mediaPlayer');
-	mediaPlayer.volume = Math.min(1.0, Math.max(0.0, mediaPlayer.volume + pChange));
+	const next = mediaPlayer.volume + Math.sign(pChange) * VOLUME_STEP;   // only the direction of pChange is used
+	mediaPlayer.volume = Math.min(1.0, Math.max(0.0, Math.round(next * 100) / 100));   // rounded: no 0.30000000000000004
 }
 
 
