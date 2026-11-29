@@ -55,23 +55,29 @@
 
 	<!-- Go to / forward / back by an amount of time -->
 	<div class="row timeRow">
+		<div class="unit">
 		<button class="play" id="bPlay" onclick="playMedium();" accesskey="P"><u>P</u>lay</button>
 		<button class="pause" id="bPause" onclick="pauseMedium();" accesskey="A">P<u>a</u>use</button>
 		<button class="absoluteTimePoint" id="bResetToStart" onclick="resetToStart();" accesskey="R"><u>R</u>eset</button>
+		</div>
+		<div class="unit">
 		<input id="minutes" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2"
 			placeholder="min" aria-label="Minutes" value="0">
 		<label>m</label>
 		<input id="seconds" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2"
 			placeholder="sec" aria-label="Seconds" value="1">
 		<label>s</label>
+		</div>
+		<div class="unit">
 		<button class="absoluteTimePoint" id="bGoNumber" onclick="setCurrentTime();" accesskey="G"><u>G</u>o to</button>
 		<button class="forward" id="bForwardNumber" onclick="advanceNumber(1);" accesskey="W">For<u>w</u>ard</button>
 		<button class="back" id="bBackNumber" onclick="advanceNumber(-1);" accesskey="B"><u>B</u>ack</button>
+		</div>
 	</div>
 
 	<!-- Volume, speed -->
 	<div class="row hoverRow">
-		<div id="volumeGroup" class="group">
+		<div id="volumeGroup" class="group unit">
 			<label class="volLabel">Volume: </label>
 			<label id="currentVolume">100%</label>
 			<div class="volKeys">
@@ -83,6 +89,7 @@
 						accesskey="9">+</button></div>
 			</div>
 		</div>
+		<div class="unit speedUnit">
 		<div class="group">
 			<label>Speed: </label>&nbsp;<label id="currentSpeed">100%</label>
 		</div>
@@ -95,6 +102,7 @@
 				<button class="forward" id="bSpeedPlus1" onclick="changePlaybackSpeed(0.01);">+1%</button></div>
 			<div class="key"><label class="shortCut" id="SpeedPlus10">Ctrl + 4</label>
 				<button class="forward" id="bSpeedPlus10" onclick="changePlaybackSpeed(0.10);">+10%</button></div>
+		</div>
 		</div>
 	</div>
 
@@ -109,6 +117,8 @@
 				<button class="back" id="bBack10s" onclick="advance(-10);" accesskey="3">- 10 s</button></div>
 			<div class="key"><label class="shortCut" id="SC5">Alt + 4</label>
 				<button class="back" id="bBack1s" onclick="advance(-1);" accesskey="4">- 1 s</button></div>
+			</div>
+			<div class="keys keys4">
 			<div class="key"><label class="shortCut" id="SC1">Alt + 5</label>
 				<button class="forward" id="bForward1s" onclick="advance(1);" accesskey="5">+ 1 s</button></div>
 			<div class="key"><label class="shortCut" id="SC2">Alt + 6</label>

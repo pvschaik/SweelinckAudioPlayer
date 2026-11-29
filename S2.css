@@ -145,10 +145,21 @@ input[type="text"] {
 	gap: 8px 12px;
 }
 
+/* A "unit" stays together on one line; whole units wrap onto the next line instead */
+.unit {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px 12px;
+}
+.unit label { white-space: nowrap; }
+.speedUnit { flex-wrap: wrap; }   /* label + % may sit above the four buttons on narrow screens */
+
 .timeRow { align-items: center; }
 .timeRow button { width: auto; min-width: 72px; flex: 0 1 auto; }
 
-.group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.group { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; justify-content: center; }
 
 .volKeys { display: flex; gap: 6px; }
 
@@ -201,9 +212,9 @@ input[type="text"] {
 		width: 100%;
 	}
 	.keys4 .key { width: 100%; }
+	.speedUnit { width: 100%; }
 	.keys4 button,
 	#bSpeedPlus1, #bSpeedPlus10, #bSpeedMinus1, #bSpeedMinus10 { width: 100%; padding: 10px 4px; }
-	.timeRow button { flex: 1 1 28%; }
 	#currentAudio { max-width: 100%; overflow-wrap: anywhere; }
 }
 
