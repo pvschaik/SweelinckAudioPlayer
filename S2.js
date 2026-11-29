@@ -51,6 +51,7 @@ function loadAudio(file) {
 	}
 	prepareRestore(file);
 	player.src = file;
+	prepareVolumeForSource();
 	player.pause();
 	player.playbackRate = 1;
 	document.getElementById("currentSpeed").textContent = "100%";
@@ -131,6 +132,7 @@ function loadFile(file, remember) {
 	player._objectURL = url;
 	prepareRestore(file.name + "|" + file.size);
 	player.src = url;
+	prepareVolumeForSource();
 	player.load();
 
 	// update current audio label
@@ -309,15 +311,94 @@ document.addEventListener("visibilitychange", function () {
 // ---- Mobile support ----
 
 // iOS ignores audio.volume (read-only, always 1): hide the volume buttons there.
+let volumeIsSettable = true;
 (function hideVolumeOnIOS() {
 	const old = mediaPlayer.volume;
 	mediaPlayer.volume = 0.5;
 	if (mediaPlayer.volume !== 0.5) {
 		const group = document.getElementById("volumeGroup");
 		if (group) group.style.display = "none";
+		volumeIsSettable = false;
 	}
 	mediaPlayer.volume = old;
 })();
+
+// ---- Fixed volume boost (Web Audio) ----
+// The audio is routed through a fixed gain (BOOST_GAIN) and a limiter, so the volume
+// buttons (0-100%) cover up to BOOST_GAIN times the normal maximum. The page starts at
+// DEFAULT_BOOST_VOLUME, which sounds as loud as the old 100%. The user cannot change
+// the boost, and it exists only while the page is open (the device volume is never touched).
+// Skipped for audio from another website (no CORS: Web Audio would make it silent),
+// when Web Audio is missing, and on iOS (volume cannot be set there).
+const BOOST_GAIN = 2;
+const DEFAULT_BOOST_VOLUME = 0.5;
+let audioCtx = null;
+let boostBuilt = false;
+let userChangedVolume = false;
+let expectedVolume = null;   // the volume this script set; used to tell it from user changes
+
+function sourceCanBeBoosted() {
+	if (!(window.AudioContext || window.webkitAudioContext)) return false;
+	if (!volumeIsSettable) return false;
+	try {
+		const url = new URL(mediaPlayer.src, location.href);
+		return url.protocol === "blob:" || url.origin === location.origin;
+	} catch (e) { return false; }
+}
+
+// Called whenever a new source is set: 50% if it will be boosted, otherwise 100% as before.
+// Once the boost is built, or the user has changed the volume, the volume is left alone.
+// (Only blob: or same-origin sources are loaded after the first Play, so a built boost
+// never meets a cross-origin source.)
+function prepareVolumeForSource() {
+	if (boostBuilt || userChangedVolume) return;
+	const target = sourceCanBeBoosted() ? DEFAULT_BOOST_VOLUME : 1;
+	if (Math.abs(mediaPlayer.volume - target) > 0.001) {
+		expectedVolume = target;
+		mediaPlayer.volume = target;
+		updateVolumeDisplay();   // the volumechange event can be dropped by the load that follows
+	}
+}
+
+function buildBoost() {
+	if (boostBuilt || !sourceCanBeBoosted()) return;
+	try {
+		const Ctx = window.AudioContext || window.webkitAudioContext;
+		audioCtx = new Ctx();
+		const source = audioCtx.createMediaElementSource(mediaPlayer);
+		const gain = audioCtx.createGain();
+		gain.gain.value = BOOST_GAIN;
+		const limiter = audioCtx.createDynamicsCompressor();   // tames peaks, less clipping
+		limiter.threshold.value = -3;
+		limiter.knee.value = 0;
+		limiter.ratio.value = 20;
+		limiter.attack.value = 0.003;
+		limiter.release.value = 0.25;
+		source.connect(gain);
+		gain.connect(limiter);
+		limiter.connect(audioCtx.destination);
+		boostBuilt = true;
+	} catch (e) { audioCtx = null; }
+}
+
+// Built at the first Play (a user action, which browsers require for Web Audio)
+mediaPlayer.addEventListener("play", function () {
+	buildBoost();
+	if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
+});
+
+// volumechange events are delivered a little later than the change itself, so the ones
+// caused by the start-up check above must not count as the user changing the volume.
+let volumeEventsArmed = false;
+setTimeout(function () { volumeEventsArmed = true; }, 300);
+
+mediaPlayer.addEventListener("volumechange", function () {
+	if (expectedVolume !== null && Math.abs(mediaPlayer.volume - expectedVolume) < 0.001) {
+		expectedVolume = null;
+	} else if (volumeEventsArmed) {
+		userChangedVolume = true;
+	}
+});
 
 mediaPlayer.addEventListener("volumechange", updateVolumeDisplay);
 updateVolumeDisplay();
