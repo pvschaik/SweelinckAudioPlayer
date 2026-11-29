@@ -57,18 +57,16 @@
 	<div class="row timeRow">
 		<div class="unit">
 		<button class="play" id="bPlay" onclick="playMedium();" accesskey="P"><u>P</u>lay</button>
-		<button class="pause" style="display: none" id="bPause" onclick="pauseMedium();" accesskey="A">P<u>a</u>use</button>
+		<button class="pause" id="bPause" onclick="pauseMedium();" accesskey="A">P<u>a</u>use</button>
 		<button class="absoluteTimePoint" id="bResetToStart" onclick="resetToStart();" accesskey="R"><u>R</u>eset</button>
 		</div>
-		<div class="unit">
+		<div class="unit timeUnit">
 		<input id="minutes" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2"
 			placeholder="min" aria-label="Minutes" value="0">
 		<label>m</label>
 		<input id="seconds" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2"
 			placeholder="sec" aria-label="Seconds" value="1">
 		<label>s</label>
-		</div>
-		<div class="unit">
 		<button class="absoluteTimePoint" id="bGoNumber" onclick="setCurrentTime();" accesskey="G"><u>G</u>o to</button>
 		<button class="forward" id="bForwardNumber" onclick="advanceNumber(1);" accesskey="W">For<u>w</u>ard</button>
 		<button class="back" id="bBackNumber" onclick="advanceNumber(-1);" accesskey="B"><u>B</u>ack</button>

@@ -156,6 +156,12 @@ input[type="text"] {
 .unit label { white-space: nowrap; }
 .speedUnit { flex-wrap: wrap; }   /* label + % may sit above the four buttons on narrow screens */
 
+/* Unit 2: m, s, Go to, Forward, Back on one line, never wider than 370px;
+   on narrow phones the buttons shrink to fit instead of wrapping */
+.timeUnit { width: 100%; max-width: 370px; gap: 6px; }
+.timeUnit input { width: 2.6em; flex: 0 0 auto; }
+.timeUnit button { flex: 1 1 0; min-width: 0; padding: 10px 4px; font-size: 0.9em; }
+
 .timeRow { align-items: center; }
 .timeRow button { width: auto; min-width: 72px; flex: 0 1 auto; }
 
