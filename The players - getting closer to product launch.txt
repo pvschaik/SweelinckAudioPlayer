@@ -1,0 +1,13 @@
+The following additional development work has been completed:
+1 locating content files (audio/media) through folder navigation
+2 alignment of UI objects into groups
+3 boost
+
+The new versions of the players include the boost-volume expander.  In the app/locally the volume is boosted from the current device setting; the volume in the app/locally is then set to a percentage (for example 30%) of the boosted setting.  The result is that, as the name implies, the effective volume range is expanded.
+
+https://pvschaik.github.io/SweelinckAudioPlayer/S2.html
+https://pvschaik.github.io/HildebrandMediaPlayer/H2.html
+Reminder 1: please install and try the new versions on Android and, optionally, on a computer.
+Reminder 2: on Android, open a player in a browser; then add the player to your home screen. 
+
+I would be grateful if you could review the attached short product description (at GSCE examination level) and report your findings.
