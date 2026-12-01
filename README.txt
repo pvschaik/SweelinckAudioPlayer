@@ -1,5 +1,5 @@
 I developed the Sweelinck audio player and the Hildebrand media player because I was not happy with the features and the design of the players that already existed.
-When I started, the existing players gave too little control, or none at all, over three things: moving forwards or backwards in smaller or larger steps, the playing speed and the volume.
+When I started, the existing players gave too little control, or none at all, over three things: moving forwards or backwards in smaller or larger steps, playing speed and volume.
 Most audio players, and many media players, also show adverts, which get in the way when you are trying to use them.
 My aim was to solve these problems and to build a lightweight application. This means an application that does what is needed quickly, without unnecessary extras. I also wanted it to look attractive to me, as the developer.
 
