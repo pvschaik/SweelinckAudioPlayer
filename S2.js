@@ -1,3 +1,15 @@
+function showMoreNavitationControls() {
+	document.getElementById('bMore').style.display = 'none';
+	document.getElementById('bLess').style.display = 'flex';
+	document.getElementById('dMoreNavigationControls').style.display = 'flex';
+}
+
+function showFewerNavitationControls() {
+	document.getElementById('bLess').style.display = 'none';
+	document.getElementById('bMore').style.display = 'flex';
+	document.getElementById('dMoreNavigationControls').style.display = 'none';
+}
+
 function changePlaybackSpeed(change) {
 
     const player = document.getElementById("mediaPlayer");
