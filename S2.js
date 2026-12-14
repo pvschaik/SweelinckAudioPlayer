@@ -27,13 +27,13 @@ function changePlaybackSpeed(change) {
 
 }
 
-// Ctrl + 1..4 follow the order of the speed buttons on the page:
-// Ctrl+1 = -10%, Ctrl+2 = -1%, Ctrl+3 = +1%, Ctrl+4 = +10%
+// Ctrl + 1 and 2 follow the order of the two speed buttons on the page:
+// Ctrl+1 = - (-10%), Ctrl+2 = + (+10%)
 document.addEventListener("keydown", function(event) {
 
     if (!event.ctrlKey) return;
 
-    const changes = { "1": -0.10, "2": -0.01, "3": 0.01, "4": 0.10 };
+    const changes = { "1": -0.10, "2": 0.10 };
 
     if (event.key in changes) {
         event.preventDefault();

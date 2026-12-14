@@ -47,7 +47,7 @@ button:focus-visible, input:focus-visible {
 	outline-offset: 2px;
 }
 
-#bVolumeDown, #bVolumeUp {
+#bVolumeDown, #bVolumeUp, #bSpeedMinus10, #bSpeedPlus10 {   /* big - and + signs on volume and speed buttons */
 	font-size: 2em;
 	display: flex;
 	align-items: center;       /* vertical */
@@ -161,7 +161,7 @@ input[type="text"] {
 	gap: 8px 12px;
 }
 .unit label { white-space: nowrap; }
-.speedUnit { flex-wrap: wrap; }   /* label + % may sit above the four buttons on narrow screens */
+.speedUnit { flex-wrap: nowrap; }   /* Speed:, %, - and + stay together on one line */
 
 /* Unit 2: m, s, Go to, Forward, Back on one line, never wider than 370px;
    on narrow phones the buttons shrink to fit instead of wrapping */
@@ -191,7 +191,7 @@ input[type="text"] {
 	align-items: center;
 }
 
-#bSpeedPlus1, #bSpeedPlus10, #bSpeedMinus1, #bSpeedMinus10 { width: 60px; }
+#bSpeedPlus1, #bSpeedPlus10, #bSpeedMinus1, #bSpeedMinus10 { width: 90px; }   /* same width as the other buttons */
 
 /* Shortcut hints: desktop only, revealed by hovering the row (no JS needed).
    visibility (not display) so the layout does not jump. */
@@ -231,6 +231,8 @@ input[type="text"] {
 		width: 100%;
 	}
 	.keys4 .key { width: 100%; }
+	/* Speed: only - and + are left, so two centred columns instead of four */
+	.keys4.keys2 { grid-template-columns: repeat(2, minmax(0, 90px)); width: auto; justify-content: center; }
 	.speedUnit { width: 100%; }
 	.keys4 button,
 	#bSpeedPlus1, #bSpeedPlus10, #bSpeedMinus1, #bSpeedMinus10 { width: 100%; padding: 10px 4px; }

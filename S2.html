@@ -123,15 +123,17 @@
 		<div class="group">
 			<label>Speed: </label>&nbsp;<label id="currentSpeed">100%</label>
 		</div>
-		<div class="keys keys4">
+		<div class="keys keys4 keys2">
 			<div class="key"><label class="shortCut" id="SpeedMinus10">Ctrl + 1</label>
-				<button class="back" id="bSpeedMinus10" onclick="changePlaybackSpeed(-0.10);">-10%</button></div>
-			<div class="key"><label class="shortCut" id="SpeedMinus1">Ctrl + 2</label>
+				<button class="back" id="bSpeedMinus10" onclick="changePlaybackSpeed(-0.10);">-</button></div>  <!-- -10% -->
+    <!--
+			<div style="display:none" class="key"><label class="shortCut" id="SpeedMinus1">Ctrl + 3</label>
 				<button class="back" id="bSpeedMinus1" onclick="changePlaybackSpeed(-0.01);">-1%</button></div>
-			<div class="key"><label class="shortCut" id="SpeedPlus1">Ctrl + 3</label>
+			<div style="display:none" class="key"><label class="shortCut" id="SpeedPlus1">Ctrl + 4</label>
 				<button class="forward" id="bSpeedPlus1" onclick="changePlaybackSpeed(0.01);">+1%</button></div>
-			<div class="key"><label class="shortCut" id="SpeedPlus10">Ctrl + 4</label>
-				<button class="forward" id="bSpeedPlus10" onclick="changePlaybackSpeed(0.10);">+10%</button></div>
+    -->				
+			<div class="key"><label class="shortCut" id="SpeedPlus10">Ctrl + 2</label>
+				<button class="forward" id="bSpeedPlus10" onclick="changePlaybackSpeed(0.10);">+</button></div> <!-- +10% -->
 		</div>
 		</div>
 	</div>
