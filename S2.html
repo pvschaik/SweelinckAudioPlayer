@@ -57,7 +57,7 @@
 	<div class="row timeRow">
 		<div class="unit">
 		<button class="play" id="bPlay" onclick="playMedium();" accesskey="P"><u>P</u>lay</button>
-		<button class="pause" id="bPause" onclick="pauseMedium();" accesskey="A">P<u>a</u>use</button>
+		<button style="display: none" class="pause" id="bPause" onclick="pauseMedium();" accesskey="A">P<u>a</u>use</button>
 		<button class="absoluteTimePoint" id="bResetToStart" onclick="resetToStart();" accesskey="R"><u>R</u>eset</button>
 		<button id="bMore" style="display: flex" onclick="showMoreNavitationControls();" 
 		        accesskey="M"><u>M</u>ore</button>
@@ -96,14 +96,14 @@
 	<!-- Skip buttons -->
 	<div class="row hoverRow">
 		<div class="keys keys4">
-			<div class="key"><label class="shortCut" id="SC8">Alt + 1</label>
-				<button class="back" id="bBack600s" onclick="advance(-600);" accesskey="1">- 10 m</button></div>
-			<div class="key"><label class="shortCut" id="SC7">Alt + 2</label>
-				<button class="back" id="bBack100s" onclick="advance(-60);" accesskey="2">- 1 m</button></div>
-			<div class="key"><label class="shortCut" id="SC6">Alt + 3</label>
-				<button class="back" id="bBack10s" onclick="advance(-10);" accesskey="3">- 10 s</button></div>
-			<div class="key"><label class="shortCut" id="SC5">Alt + 4</label>
-				<button class="back" id="bBack1s" onclick="advance(-1);" accesskey="4">- 1 s</button></div>
+			<div class="key"><label class="shortCut" id="SC5">Alt + 1</label>
+				<button class="back" id="bBack1s" onclick="advance(-1);" accesskey="1">- 1 s</button></div>
+			<div class="key"><label class="shortCut" id="SC6">Alt + 2</label>
+				<button class="back" id="bBack10s" onclick="advance(-10);" accesskey="2">- 10 s</button></div>
+			<div class="key"><label class="shortCut" id="SC7">Alt + 3</label>
+				<button class="back" id="bBack100s" onclick="advance(-60);" accesskey="3">- 1 m</button></div>
+			<div class="key"><label class="shortCut" id="SC8">Alt + 4</label>
+				<button class="back" id="bBack600s" onclick="advance(-600);" accesskey="4">- 10 m</button></div>
 			</div>
 			<div class="keys keys4">
 			<div class="key"><label class="shortCut" id="SC1">Alt + 5</label>

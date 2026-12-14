@@ -27,17 +27,32 @@ function changePlaybackSpeed(change) {
 
 }
 
-// Ctrl + 1 and 2 follow the order of the two speed buttons on the page:
-// Ctrl+1 = - (-10%), Ctrl+2 = + (+10%)
+// Keyboard shortcuts
+//   Left / Right      volume - / +  (10 percentage points)
+//   Ctrl+Left / Ctrl+Right   speed - / +  (-10% / +10%)
 document.addEventListener("keydown", function(event) {
 
-    if (!event.ctrlKey) return;
+    // do not take over the keys while the user is typing in a text box (min, sec)
+    const t = event.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+    if (event.altKey || event.metaKey) return;
 
-    const changes = { "1": -0.10, "2": 0.10 };
+    if (event.ctrlKey) {
+        // Ctrl+1 ... Ctrl+9 do nothing in the player, but the browser would use them to
+        // switch tabs: preventDefault() stops that (the browser may still refuse in some cases).
+        if (event.key >= "1" && event.key <= "9") { event.preventDefault(); return; }
 
-    if (event.key in changes) {
+        const changes = { "ArrowLeft": -0.10, "ArrowRight": 0.10 };
+        if (event.key in changes) {
+            event.preventDefault();
+            changePlaybackSpeed(changes[event.key]);
+        }
+    } else if (event.key === "ArrowLeft") {
         event.preventDefault();
-        changePlaybackSpeed(changes[event.key]);
+        changeVolume(-1, 0.10);
+    } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        changeVolume(1, 0.10);
     }
 });
 
@@ -109,10 +124,14 @@ function advanceNumber(pDirection) {
 
 function playMedium() {
 	document.getElementById("mediaPlayer").play().catch(function () {});
+	document.getElementById("bPlay").style.display = "none";
+	document.getElementById("bPause").style.display = "block";
 }
 
 function pauseMedium() {
 	document.getElementById("mediaPlayer").pause();
+	document.getElementById("bPause").style.display = "none";
+	document.getElementById("bPlay").style.display = "block";
 }
 
 // Play is disabled (greyed out) while playing, Pause while paused.
@@ -181,9 +200,12 @@ function updateVolumeDisplay() {
 // Size of one step of the - and + buttons (0.02 = 2 percentage points)
 const VOLUME_STEP = 0.02;
 
-function changeVolume(pChange) {
+// pChange: only its sign (direction) is used. pStep: optional size of the step
+// (the buttons use VOLUME_STEP; the Left/Right arrow keys use 0.10).
+function changeVolume(pChange, pStep) {
 	const mediaPlayer = document.getElementById('mediaPlayer');
-	const next = mediaPlayer.volume + Math.sign(pChange) * VOLUME_STEP;   // only the direction of pChange is used
+	const step = pStep || VOLUME_STEP;
+	const next = mediaPlayer.volume + Math.sign(pChange) * step;
 	mediaPlayer.volume = Math.min(1.0, Math.max(0.0, Math.round(next * 100) / 100));   // rounded: no 0.30000000000000004
 }
 
