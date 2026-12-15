@@ -10,6 +10,27 @@ function showFewerNavitationControls() {
 	document.getElementById('dMoreNavigationControls').style.display = 'none';
 }
 
+// Show the speed in every speed readout (there are two copies of the speed controls, see below)
+function showSpeed(rate) {
+	const text = Math.round(rate * 100) + "%";
+	document.querySelectorAll(".speedValue").forEach(function (el) { el.textContent = text; });
+}
+
+// Two copies of the speed controls exist in the HTML:
+//   #speedRowSmall  at the bottom of the page          -> used on small screens (phones)
+//   #speedUnitLarge right after the volume buttons     -> used on large screens (desktop)
+// The one that is not needed is hidden with a style command. The limit is the same
+// 600px as in the stylesheet; the layout also follows a change (rotating the phone, resizing the window).
+const SMALL_SCREEN = window.matchMedia("(max-width: 600px)");
+
+function applySpeedLayout() {
+	const small = SMALL_SCREEN.matches;
+	document.getElementById("speedRowSmall").style.display = small ? "" : "none";
+	document.getElementById("speedUnitLarge").style.display = small ? "none" : "";
+}
+if (SMALL_SCREEN.addEventListener) SMALL_SCREEN.addEventListener("change", applySpeedLayout);
+else SMALL_SCREEN.addListener(applySpeedLayout);   // older browsers
+
 function changePlaybackSpeed(change) {
 
     const player = document.getElementById("mediaPlayer");
@@ -22,14 +43,13 @@ function changePlaybackSpeed(change) {
         Math.min(2.0, player.playbackRate));
 
     // Display current speed as a percentage
-    document.getElementById("currentSpeed").textContent =
-        Math.round(player.playbackRate * 100) + "%";
+    showSpeed(player.playbackRate);
 
 }
 
 // Keyboard shortcuts
-//   Left / Right      volume - / +  (10 percentage points)
-//   Ctrl+Left / Ctrl+Right   speed - / +  (-10% / +10%)
+//   Down / Up         volume - / +  (10 percentage points)
+//   Ctrl+Down / Ctrl+Up      speed - / +  (-10% / +10%)
 document.addEventListener("keydown", function(event) {
 
     // do not take over the keys while the user is typing in a text box (min, sec)
@@ -42,15 +62,15 @@ document.addEventListener("keydown", function(event) {
         // switch tabs: preventDefault() stops that (the browser may still refuse in some cases).
         if (event.key >= "1" && event.key <= "9") { event.preventDefault(); return; }
 
-        const changes = { "ArrowLeft": -0.10, "ArrowRight": 0.10 };
+        const changes = { "ArrowDown": -0.10, "ArrowUp": 0.10 };
         if (event.key in changes) {
             event.preventDefault();
             changePlaybackSpeed(changes[event.key]);
         }
-    } else if (event.key === "ArrowLeft") {
+    } else if (event.key === "ArrowDown") {
         event.preventDefault();
         changeVolume(-1, 0.10);
-    } else if (event.key === "ArrowRight") {
+    } else if (event.key === "ArrowUp") {
         event.preventDefault();
         changeVolume(1, 0.10);
     }
@@ -81,7 +101,7 @@ function loadAudio(file) {
 	prepareVolumeForSource();
 	player.pause();
 	player.playbackRate = 1;
-	document.getElementById("currentSpeed").textContent = "100%";
+	showSpeed(1);
 
 	// update current audio label
 	document.getElementById("currentAudio").innerText = file;
@@ -171,7 +191,7 @@ function loadFile(file, remember) {
 	updateMediaMetadata(file.name);
 
 	player.playbackRate = 1;
-	document.getElementById("currentSpeed").textContent = "100%";
+	showSpeed(1);
 
 	if (remember) saveLastAudio(file);
 }
@@ -257,6 +277,7 @@ function clearLastAudio() {
 }
 
 function startApp() {
+	applySpeedLayout();
 	updatePlayPauseButtons();
 
 	withStore("readonly", function (store) { return store.get("last"); })

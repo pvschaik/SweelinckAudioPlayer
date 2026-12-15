@@ -83,12 +83,23 @@
 			<label class="volLabel">Volume: </label>
 			<label id="currentVolume">100%</label>
 			<div class="volKeys">
-				<div class="key hoverKey"><label class="shortCut" id="VolDown">Alt + 0</label>
-					<button class="back" id="bVolumeDown" onclick="changeVolume(-0.1);" 
-						accesskey="0">-</button></div>
-				<div class="key hoverKey"><label class="shortCut" id="VolUp">Alt + 9</label>
-					<button class="forward" id="bVolumeUp" onclick="changeVolume(0.1);" 
-						accesskey="9">+</button></div>
+				<div class="key hoverKey"><label class="shortCut" id="VolDown">&darr;</label>
+					<button class="back" id="bVolumeDown" onclick="changeVolume(-0.1);">-</button></div>
+				<div class="key hoverKey"><label class="shortCut" id="VolUp">&uarr;</label>
+					<button class="forward" id="bVolumeUp" onclick="changeVolume(0.1);">+</button></div>
+			</div>
+		</div>
+
+		<!-- Speed, copy 2: on large screens, in the same row as the volume. Hidden on small screens by applySpeedLayout() in S2.js -->
+		<div id="speedUnitLarge" class="unit speedUnit speedLarge">
+			<div class="group">
+				<label>Speed: </label>&nbsp;<label class="speedValue">100%</label>
+			</div>
+			<div class="keys keys4 keys2">
+				<div class="key"><label class="shortCut" id="SpeedMinus10L">Ctrl + &darr;</label>
+					<button class="back" id="bSpeedMinus10L" onclick="changePlaybackSpeed(-0.10);">-</button></div>
+				<div class="key"><label class="shortCut" id="SpeedPlus10L">Ctrl + &uarr;</label>
+					<button class="forward" id="bSpeedPlus10L" onclick="changePlaybackSpeed(0.10);">+</button></div>
 			</div>
 		</div>
 	</div>
@@ -117,14 +128,14 @@
 		</div>
 	</div>
 
-	<!-- Speed -->
-	<div class="row hoverRow">
+	<!-- Speed, copy 1: at the bottom, for small screens (phones). Hidden on large screens by applySpeedLayout() in S2.js -->
+	<div id="speedRowSmall" class="row hoverRow">
 			<div class="unit speedUnit">
 		<div class="group">
-			<label>Speed: </label>&nbsp;<label id="currentSpeed">100%</label>
+			<label>Speed: </label>&nbsp;<label id="currentSpeed" class="speedValue">100%</label>
 		</div>
 		<div class="keys keys4 keys2">
-			<div class="key"><label class="shortCut" id="SpeedMinus10">Ctrl + 1</label>
+			<div class="key"><label class="shortCut" id="SpeedMinus10">Ctrl + &darr;</label>
 				<button class="back" id="bSpeedMinus10" onclick="changePlaybackSpeed(-0.10);">-</button></div>  <!-- -10% -->
     <!--
 			<div style="display:none" class="key"><label class="shortCut" id="SpeedMinus1">Ctrl + 3</label>
@@ -132,7 +143,7 @@
 			<div style="display:none" class="key"><label class="shortCut" id="SpeedPlus1">Ctrl + 4</label>
 				<button class="forward" id="bSpeedPlus1" onclick="changePlaybackSpeed(0.01);">+1%</button></div>
     -->				
-			<div class="key"><label class="shortCut" id="SpeedPlus10">Ctrl + 2</label>
+			<div class="key"><label class="shortCut" id="SpeedPlus10">Ctrl + &uarr;</label>
 				<button class="forward" id="bSpeedPlus10" onclick="changePlaybackSpeed(0.10);">+</button></div> <!-- +10% -->
 		</div>
 		</div>
