@@ -143,23 +143,26 @@ function advanceNumber(pDirection) {
 }
 
 function playMedium() {
-	document.getElementById("mediaPlayer").play().catch(function () {});
-	document.getElementById("bPlay").style.display = "none";
-	document.getElementById("bPause").style.display = "block";
+	// the buttons follow the player's real state (updatePlayPauseButtons), not the click
+	document.getElementById("mediaPlayer").play().catch(updatePlayPauseButtons);   // refused or failed: show the real state
 }
 
 function pauseMedium() {
 	document.getElementById("mediaPlayer").pause();
-	document.getElementById("bPause").style.display = "none";
-	document.getElementById("bPlay").style.display = "block";
 }
 
-// Play is disabled (greyed out) while playing, Pause while paused.
-// The look comes from the button:disabled rule in S2.css.
+// The one place that decides which button is shown: Pause while playing, otherwise Play.
+// Called on every player event that can change the state, so the buttons always match the
+// player, however playback was started or stopped (buttons, the player's own controls,
+// lock screen, end of the file, a source that is reloaded, a refused play()).
 function updatePlayPauseButtons() {
 	const playing = !mediaPlayer.paused && !mediaPlayer.ended;
-	document.getElementById("bPlay").disabled = playing;
-	document.getElementById("bPause").disabled = !playing;
+	const bPlay = document.getElementById("bPlay");
+	const bPause = document.getElementById("bPause");
+	bPlay.style.display  = playing ? "none" : "flex";
+	bPause.style.display = playing ? "flex" : "none";
+	bPlay.disabled = false;     // only one button is visible, so none is ever greyed out
+	bPause.disabled = false;
 }
 
 // (Shortcut-label show/hide is now done in CSS with :hover on desktop only.)
@@ -349,7 +352,7 @@ mediaPlayer.addEventListener("pause", savePosition);
 
 // Keep the Play/Pause buttons in step with the player (also for the player's own
 // controls, the lock screen and Media Session)
-["play", "playing", "pause", "ended", "emptied"].forEach(function (name) {
+["play", "playing", "pause", "ended", "emptied", "loadstart", "abort", "error"].forEach(function (name) {
 	mediaPlayer.addEventListener(name, updatePlayPauseButtons);
 });
 
