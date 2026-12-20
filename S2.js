@@ -48,14 +48,27 @@ function changePlaybackSpeed(change) {
 }
 
 // Keyboard shortcuts
-//   Down / Up         volume - / +  (10 percentage points)
-//   Ctrl+Down / Ctrl+Up      speed - / +  (-10% / +10%)
+//   Down / Up                 volume - / +  (10 percentage points)
+//   Ctrl+Down / Ctrl+Up       speed - / +  (-10% / +10%)
+//   Left / Right              back / forward   1 s
+//   Shift+Left / Shift+Right  back / forward  10 s
+//   Ctrl+Left / Ctrl+Right    back / forward   1 m
+//   Ctrl+Shift+Left / Right   back / forward  10 m
 document.addEventListener("keydown", function(event) {
 
     // do not take over the keys while the user is typing in a text box (min, sec)
     const t = event.target;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
     if (event.altKey || event.metaKey) return;
+
+    // Left / Right: move through the medium; the modifier keys choose the size of the step
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        const seconds = event.ctrlKey ? (event.shiftKey ? 600 : 60)
+                                      : (event.shiftKey ? 10 : 1);
+        advance((event.key === "ArrowLeft" ? -1 : 1) * seconds);
+        return;
+    }
 
     if (event.ctrlKey) {
         // Ctrl+1 ... Ctrl+9 do nothing in the player, but the browser would use them to
