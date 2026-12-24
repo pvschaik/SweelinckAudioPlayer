@@ -240,7 +240,7 @@ const VOLUME_STEP = 0.05;
 // const VOLUME_STEP = 0.02;
 
 // pChange: only its sign (direction) is used. pStep: optional size of the step
-// (the buttons use VOLUME_STEP; the Left/Right arrow keys use 0.10).
+// (the buttons use VOLUME_STEP; the Up/Down arrow keys use 0.10).
 function changeVolume(pChange, pStep) {
 	const mediaPlayer = document.getElementById('mediaPlayer');
 	const step = pStep || VOLUME_STEP;
