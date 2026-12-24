@@ -235,8 +235,9 @@ function updateVolumeDisplay() {
 		Math.round(document.getElementById("mediaPlayer").volume * 100) + "%";
 }
 
-// Size of one step of the - and + buttons (0.02 = 2 percentage points)
-const VOLUME_STEP = 0.02;
+// Size of one step of the - and + buttons (0.05 = 5 percentage points)
+const VOLUME_STEP = 0.05;
+// const VOLUME_STEP = 0.02;
 
 // pChange: only its sign (direction) is used. pStep: optional size of the step
 // (the buttons use VOLUME_STEP; the Left/Right arrow keys use 0.10).
