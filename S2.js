@@ -36,7 +36,8 @@ function changePlaybackSpeed(change) {
     const player = document.getElementById("mediaPlayer");
 
     // Change speed relative to current speed
-    player.playbackRate *= (1 + change);
+    // player.playbackRate *= (1 + change);
+    player.playbackRate += change;
 
     // Set minimum and maximum speeds
     player.playbackRate = Math.max(0.25,
@@ -330,6 +331,30 @@ function prepareRestore(key) {
 
 const mediaPlayer = document.getElementById("mediaPlayer");
 
+
+
+
+
+function pad(n) { return String(n).padStart(2, "0"); }
+
+function updateTimeDisplay() {
+	const total = Math.floor(mediaPlayer.currentTime || 0);
+	const hours = Math.floor(total / 3600);
+	const minutes = Math.floor((total % 3600) / 60);
+	const seconds = total % 60;
+	document.getElementById("currentTime").textContent =
+		pad(hours) + ":" + pad(minutes) + ":" + pad(seconds);
+}
+
+["timeupdate", "seeked", "loadedmetadata", "emptied"].forEach(function (name) {
+	mediaPlayer.addEventListener(name, updateTimeDisplay);
+});
+updateTimeDisplay();   // shows 00:00:00 at start
+
+
+
+
+
 mediaPlayer.addEventListener("loadedmetadata", function () {
 	if (!pendingKey) return;
 	let saved = 0;
@@ -422,13 +447,14 @@ function sourceCanBeBoosted() {
 	} catch (e) { return false; }
 }
 
-// Called whenever a new source is set: 30% if it will be boosted, otherwise 100% as before.
+// Called whenever a new source is set: the volume starts at DEFAULT_BOOST_VOLUME (30%) for
+// every source, on every device. (A source from another website cannot be boosted, so it
+// sounds quieter at the same percentage; the volume buttons can raise it.)
 // Once the boost is built, or the user has changed the volume, the volume is left alone.
-// (Only blob: or same-origin sources are loaded after the first Play, so a built boost
-// never meets a cross-origin source.)
+// iOS ignores the volume setting, so nothing is done there.
 function prepareVolumeForSource() {
-	if (boostBuilt || userChangedVolume) return;
-	const target = sourceCanBeBoosted() ? DEFAULT_BOOST_VOLUME : 1;
+	if (boostBuilt || userChangedVolume || !volumeIsSettable) return;
+	const target = DEFAULT_BOOST_VOLUME;
 	if (Math.abs(mediaPlayer.volume - target) > 0.001) {
 		expectedVolume = target;
 		mediaPlayer.volume = target;
