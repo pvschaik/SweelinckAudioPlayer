@@ -40,7 +40,8 @@ function changePlaybackSpeed(change) {
     player.playbackRate += change;
 
     // Set minimum and maximum speeds
-    player.playbackRate = Math.max(0.25,
+    // player.playbackRate = Math.max(0.25,
+    player.playbackRate = Math.max(0.20,
         Math.min(2.0, player.playbackRate));
 
     // Display current speed as a percentage
